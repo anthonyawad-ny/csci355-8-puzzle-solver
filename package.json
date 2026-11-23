@@ -1,0 +1,23 @@
+{
+  "name": "eight-puzzle",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "build": "vite build",
+    "package": "npm run build && electron-packager . \"Eight Puzzle\" --platform=darwin --out=release --overwrite --app-bundle-id=edu.csci355.eightpuzzle --ignore=\"^/src|^/node_modules|^/release|^/vite.config.js|^/\\.vscode\""
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^45.3.1",
+    "vite": "^7.2.2"
+  },
+  "main": "electron/main.cjs",
+  "productName": "Eight Puzzle",
+  "description": "8-puzzle desktop solver and visualization"
+}
