@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start desktop app",
+      "type": "shell",
+      "command": "npm start",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Package macOS app",
+      "type": "shell",
+      "command": "npm run package",
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}

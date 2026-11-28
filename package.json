@@ -6,7 +6,8 @@
   "scripts": {
     "start": "npm run build && electron .",
     "build": "vite build",
-    "package": "npm run build && electron-packager . \"Eight Puzzle\" --platform=darwin --out=release --overwrite --app-bundle-id=edu.csci355.eightpuzzle --ignore=\"^/src|^/node_modules|^/release|^/vite.config.js|^/\\.vscode\""
+    "package": "npm run build && electron-packager . \"Eight Puzzle\" --asar.unpack=\"*.py\" --platform=darwin --out=release --overwrite --app-bundle-id=edu.csci355.eightpuzzle --ignore=\"^/tests|^/src|^/node_modules|^/release|^/vite.config.js|^/\\.vscode\"",
+    "test": "node --test tests/solver.test.cjs"
   },
   "dependencies": {
     "react": "^19.2.0",

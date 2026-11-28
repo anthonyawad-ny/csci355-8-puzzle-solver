@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
@@ -31,6 +31,8 @@ function App() {
   const [playing, setPlaying] = useState(false);
   const [solving, setSolving] = useState(false);
   const [unsolvable, setUnsolvable] = useState(false);
+  const [error, setError] = useState('');
+  const requestPending = useRef(false);
   const board = path?.[step] ?? initial;
   const total = path ? path.length - 1 : 0;
 
@@ -45,18 +47,31 @@ function App() {
   }, [playing, step, total]);
 
   async function solvePuzzle() {
+    if (requestPending.current) return;
+    requestPending.current = true;
     setPlaying(false);
     setSolving(true);
     setUnsolvable(false);
-    const solution = await window.puzzle.solve(initial);
-    setPath(solution);
+    setError('');
+    setPath(null);
     setStep(0);
-    setUnsolvable(solution === null);
-    setSolving(false);
-    setPlaying(solution !== null && solution.length > 1);
+    try {
+      if (!window.puzzle?.solve) throw new Error('Open the desktop app to use the solver.');
+      const response = await window.puzzle.solve(initial);
+      if (!response?.ok) throw new Error(response?.error || 'The solver could not finish. Please try again.');
+      setPath(response.path);
+      setUnsolvable(response.path === null);
+      setPlaying(response.path !== null && response.path.length > 1);
+    } catch (error) {
+      setError(error?.message || 'The solver could not finish. Please try again.');
+    } finally {
+      requestPending.current = false;
+      setSolving(false);
+    }
   }
 
   function randomize() {
+    setError('');
     setInitial(randomBoard());
     setUnsolvable(false);
     setPath(null);
@@ -94,7 +109,8 @@ function App() {
         <button className="primary" disabled={solving || !path || total === 0} onClick={togglePlayback}>{playing ? 'Pause' : step === total && path ? 'Replay' : 'Play'}</button>
         <button aria-label="Next move" disabled={solving || !path || step >= total} onClick={() => seek(step + 1)}>→</button>
       </div>
-      <p className="counter" aria-live="polite">{solving ? 'Finding a solution…' : unsolvable ? 'This puzzle is unsolvable.' : path ? `Move ${step} of ${total}` : 'Press Solve to begin.'}</p>
+      <p className="counter" aria-live="polite">{solving ? 'Finding a solution…' : unsolvable ? 'This puzzle is unsolvable.' : path ? (total === 0 ? 'Already solved · 0 moves' : `Move ${step} of ${total}`) : error ? '' : 'Press Solve to begin.'}</p>
+      {error && <p className="error" role="alert">{error}</p>}
     </main>
   );
 }

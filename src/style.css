@@ -37,3 +37,5 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 .primary:hover:not(:disabled) { background: #294631; }
 .counter { text-align: center; font-size: 13px; margin: 16px 0 0; }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+
+.error { color: #8a352b; font-size: 12px; line-height: 1.5; margin: 10px 0 0; text-align: center; }
